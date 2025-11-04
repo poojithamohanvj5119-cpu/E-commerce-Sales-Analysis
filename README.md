@@ -46,7 +46,7 @@ This helped prepare clean and meaningful data before building the Power BI dashb
 
 ---
 
-### 📊 Power BI Dashboard Insights
+### Power BI Dashboard Insights
 I built an interactive dashboard in Power BI to visualize the results and key metrics.
 
 #### Main Visuals:
