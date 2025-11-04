@@ -30,7 +30,7 @@ It contains detailed synthetic data for sales, products, customers, and ad perfo
 ---
 
 ###  SQL Data Cleaning and Analysis
-In SQL, I created a database called `ecommerce_analysis` and performed both cleaning and analysis.  
+In SQL, I created a database called 'e-commerce analysis' and performed both cleaning and analysis.  
 
 **Steps I followed:**
 - Checked for missing and duplicate records.  
@@ -40,10 +40,7 @@ In SQL, I created a database called `ecommerce_analysis` and performed both clea
 - Compared revenue by product category and by region.  
 - Measured ad performance using CTR, CPC, Conversion Rate, and Ad Spend.  
 
-📂 SQL file: `ecommerce_analysis_queries.sql`
-
 This helped prepare clean and meaningful data before building the Power BI dashboard.
-
 ---
 
 ### Power BI Dashboard Insights
