@@ -1,0 +1,107 @@
+Create database ecommerce_analysis;
+use ecommerce_analysis;
+
+select count(*) from ecommerce_data;
+
+#display the first 10 transactions to verify the data structure.
+select * from ecommerce_data limit 10;
+
+# Count total number of transactions
+SELECT count(*) AS Total_Rows From ecommerce_data;
+
+#Check for missing values
+select
+sum(case when transaction_id is null 
+then 1 else 0 end) AS
+Null_Transaction_id
+From ecommerce_data;
+
+#TOTAL REVENUE GENERATED
+SELECT ROUND (SUM(REVENUE), 2) AS TOTAL_REVENUE FROM ecommerce_data;
+
+#AVERAGE REVENUE PER TRANSACTION
+SELECT ROUND (AVG(REVENUE), 2) AS AVG_REVENUE FROM ecommerce_data
+
+#CHECKING FOR MISSING VALUES
+SELECT 
+SUM(CASE WHEN TRANSACTION_ID IS NULL THEN 1 ELSE 0 END) AS
+NULL_TRANSACTION_ID,
+SUM(CASE WHEN CUSTOMER_ID IS NULL THEN 1 ELSE 0 END) AS
+NULL_CUSTOMER_ID,
+SUM(CASE WHEN PRODUCT_ID IS NULL THEN 1 ELSE 0 END) AS
+NULL_PRODUCT_ID,
+SUM(CASE WHEN REVENUE IS NULL THEN 1 ELSE 0 END) AS 
+NULL_REVENUE
+FROM ECOMMERCE_DATA;
+
+#TOP 10 BEST SELLING PRODUCTS BASED ON UNITS SOLD
+Select Product_id, SUM(UNITS_SOLD) AS 
+TOTAL_UNITS
+FROM ecommerce_data
+group by Product_id
+order by Total_units Desc
+Limit 10;
+
+#Revenue by product category
+select category, sum(revenue)as total_revenue
+from ecommerce_data
+group by Category
+order by total_revenue desc;
+
+# Revenue by region
+select region, sum(revenue) as total_revenue
+from ecommerce_data
+group by region
+order by total_revenue desc;
+
+#overall marketing performance metrics
+select
+round(avg(Ad_CTR), 4)  AS Avg_CTR,
+round(avg(ad_CPC), 4) AS AVG_CPC,
+ROUND(AVG(Conversion_rate), 4) AS AVG_Conversion_rate
+from ecommerce_data;
+
+#Ad spend vs revenue by region
+select region,
+round(sum(ad_spend), 2) as total_ad_spend,
+round(sum(revenue), 2) as total_revenue
+from ecommerce_data
+group by region
+order by total_revenue desc;
+
+#High-Revenue Customers
+select
+customer_id,
+round(sum(revenue), 2) as total_revenue,
+count(transaction_id) as total_orders
+From ecommerce_data
+group by customer_id
+order by Total_revenue desc 
+limit 10;
+
+#Most profitable products
+select
+product_id,
+round(sum(revenue), 2) as total_revenue,
+sum(units_sold) as total_units
+from ecommerce_data
+group by product_id
+order by total_revenue desc
+limit 10;
+
+#which month generated the highest revenue
+select 
+date_format(transaction_date,'%Y-%M') as Month,
+round(sum(revenue), 2) as monthly_revenue
+from ecommerce_data
+group by month
+order by monthly_revenue desc
+limit 1;
+
+#WHICH CUSTOMERS MADE MORE THAN 5 PURCHASES?
+SELECT CUSTOMER_ID, 
+COUNT(TRANSACTION_ID) AS TOTAL_PURCHASES
+FROM ecommerce_data
+group by Customer_ID
+HAVING TOTAL_PURCHASES > 5
+order by TOTAL_PURCHASES DESC;

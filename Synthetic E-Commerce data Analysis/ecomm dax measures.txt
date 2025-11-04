@@ -1,0 +1,6 @@
+1.Avg_revenue_per_transaction = AVERAGE('ecommerce_analysis ecommerce_data'[Revenue])
+2.Conversion_rate_measure = Divide(sum('ecommerce_analysis ecommerce_data'[Conversion_Rate]),COUNT('ecommerce_analysis ecommerce_data'[Transaction_ID]))
+3.Total_revenue = SUM('ecommerce_analysis ecommerce_data'[Revenue])
+4.Total_Transactions = COUNT('ecommerce_analysis ecommerce_data'[Transaction_ID])
+5.Total_units_sold = Sum('ecommerce_analysis ecommerce_data'[Units_Sold])
+6.
